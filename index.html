@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#455f8a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#002114",
+                        "primary-fixed-dim": "#adc7f8",
+                        "error": "#ba1a1a",
+                        "tertiary": "#0d0f0c",
+                        "on-primary-fixed": "#001b3d",
+                        "surface-container-low": "#f5f3f3",
+                        "inverse-on-surface": "#f2f0f0",
+                        "secondary-fixed-dim": "#a5d0b9",
+                        "on-primary-container": "#718bb9",
+                        "on-tertiary-container": "#8b8b87",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e4e2e2",
+                        "primary-container": "#00234b",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#c1ecd4",
+                        "primary": "#000e24",
+                        "on-background": "#1b1c1c",
+                        "surface-bright": "#fbf9f8",
+                        "on-tertiary-fixed-variant": "#464744",
+                        "on-surface-variant": "#43474e",
+                        "on-secondary-container": "#436b58",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "surface-dim": "#dbd9d9",
+                        "surface-container-highest": "#e4e2e2",
+                        "secondary-container": "#beead1",
+                        "background": "#fbf9f8",
+                        "primary-fixed": "#d6e3ff",
+                        "outline-variant": "#c4c6d0",
+                        "inverse-primary": "#adc7f8",
+                        "surface": "#fbf9f8",
+                        "on-secondary-fixed-variant": "#274e3d",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-container": "#232421",
+                        "tertiary-fixed-dim": "#c7c7c2",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#eae8e7",
+                        "on-primary-fixed-variant": "#2c4771",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "surface-container": "#efeded",
+                        "tertiary-fixed": "#e3e3de",
+                        "secondary": "#3f6653",
+                        "outline": "#74777f",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "margin-x": "32px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Work Sans"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #fbf9f8 100%);
+        }
+        .soft-card-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 35, 75, 0.04);
+        }
+        .document-shadow {
+            box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[type='text'],input:where(:not([type])),[type='email'],[type='url'],[type='password'],[type='number'],[type='date'],[type='datetime-local'],[type='month'],[type='search'],[type='tel'],[type='time'],[type='week'],[multiple],textarea,select{-webkit-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0px;padding-top:0.5rem;padding-right:0.75rem;padding-bottom:0.5rem;padding-left:0.75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000;}[type='text']:focus, input:where(:not([type])):focus, [type='email']:focus, [type='url']:focus, [type='password']:focus, [type='number']:focus, [type='date']:focus, [type='datetime-local']:focus, [type='month']:focus, [type='search']:focus, [type='tel']:focus, [type='time']:focus, [type='week']:focus, [multiple]:focus, textarea:focus, select:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);border-color:#2563eb}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");background-position:right 0.5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:initial;background-position:initial;background-repeat:unset;background-size:initial;padding-right:0.75rem;print-color-adjust:unset}[type='checkbox'],[type='radio']{-webkit-appearance:none;appearance:none;padding:0;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type='checkbox']{border-radius:0px}[type='radio']{border-radius:100%}[type='checkbox']:focus,[type='radio']:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}[type='checkbox']:checked,[type='radio']:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat}[type='checkbox']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='checkbox']:checked{-webkit-appearance:auto;appearance:auto}}[type='radio']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='radio']:checked{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:checked:hover,[type='checkbox']:checked:focus,[type='radio']:checked:hover,[type='radio']:checked:focus{border-color:transparent;background-color:currentColor}[type='checkbox']:indeterminate{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}@media (forced-colors: active) {[type='checkbox']:indeterminate{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:indeterminate:hover,[type='checkbox']:indeterminate:focus{border-color:transparent;background-color:currentColor}[type='file']{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type='file']:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.relative{position:relative}.sticky{position:sticky}.top-0{top:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-12{margin-top:3rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.aspect-\[1\.33\/1\]{aspect-ratio:1.33/1}.h-16{height:4rem}.h-4{height:1rem}.h-\[56px\]{height:56px}.h-auto{height:auto}.h-full{height:100%}.w-4{width:1rem}.w-full{width:100%}.max-w-\[1200px\]{max-width:1200px}.max-w-\[600px\]{max-width:600px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.whitespace-pre-line{white-space:pre-line}.rounded-lg{border-radius:0.25rem}.rounded-none{border-radius:0px}.rounded-xl{border-radius:0.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[\#E0E0E0\]{--tw-border-opacity:1;border-color:rgb(224 224 224 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-outline-variant{--tw-border-opacity:1;border-color:rgb(196 198 208 / var(--tw-border-opacity, 1))}.border-primary-container{--tw-border-opacity:1;border-color:rgb(0 35 75 / var(--tw-border-opacity, 1))}.bg-primary-container{--tw-bg-opacity:1;background-color:rgb(0 35 75 / var(--tw-bg-opacity, 1))}.bg-surface{--tw-bg-opacity:1;background-color:rgb(251 249 248 / var(--tw-bg-opacity, 1))}.bg-surface-bright{--tw-bg-opacity:1;background-color:rgb(251 249 248 / var(--tw-bg-opacity, 1))}.bg-surface-container-low{--tw-bg-opacity:1;background-color:rgb(245 243 243 / var(--tw-bg-opacity, 1))}.bg-surface-container-lowest{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.object-cover{object-fit:cover}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-20{padding-bottom:5rem}.pt-16{padding-top:4rem}.text-center{text-align:center}.font-\[\'Manrope\'\]{font-family:'Manrope'}.font-body-lg{font-family:Work Sans}.font-body-md{font-family:Work Sans}.font-headline-lg{font-family:Manrope}.font-headline-md{font-family:Manrope}.font-label-md{font-family:Work Sans}.font-label-sm{font-family:Work Sans}.text-\[20px\]{font-size:20px}.text-body-lg{font-size:18px;line-height:1.6;font-weight:400}.text-body-md{font-size:16px;line-height:1.6;font-weight:400}.text-headline-lg{font-size:32px;line-height:1.3;letter-spacing:-0.01em;font-weight:600}.text-headline-md{font-size:24px;line-height:1.4;font-weight:600}.text-label-md{font-size:14px;line-height:1.2;font-weight:500}.text-label-sm{font-size:12px;line-height:1.2;font-weight:500}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-\[\#00234B\]{--tw-text-opacity:1;color:rgb(0 35 75 / var(--tw-text-opacity, 1))}.text-on-surface{--tw-text-opacity:1;color:rgb(27 28 28 / var(--tw-text-opacity, 1))}.text-on-surface-variant{--tw-text-opacity:1;color:rgb(67 71 78 / var(--tw-text-opacity, 1))}.text-outline{--tw-text-opacity:1;color:rgb(116 119 127 / var(--tw-text-opacity, 1))}.text-primary{--tw-text-opacity:1;color:rgb(0 14 36 / var(--tw-text-opacity, 1))}.text-primary-container{--tw-text-opacity:1;color:rgb(0 35 75 / var(--tw-text-opacity, 1))}.text-secondary{--tw-text-opacity:1;color:rgb(63 102 83 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.decoration-\[\#00234B\]{-webkit-text-decoration-color:#00234B;text-decoration-color:#00234B}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-none{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:text-\[\#00234B\]:hover{--tw-text-opacity:1;color:rgb(0 35 75 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:opacity-90:hover{opacity:0.9}.focus\:border-primary-container:focus{--tw-border-opacity:1;border-color:rgb(0 35 75 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-primary-container:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(0 35 75 / var(--tw-ring-opacity, 1))}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:bg-slate-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 768px){.md\:mb-0{margin-bottom:0px}.md\:ml-auto{margin-left:auto}.md\:grid{display:grid}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-rows-2{grid-template-rows:repeat(2, minmax(0, 1fr))}.md\:items-start{align-items:flex-start}}</style></head>
+<body class="bg-surface font-body-md text-on-surface" data-mode="connect">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 w-full flex items-center justify-between px-6 h-16 max-w-[1200px] mx-auto bg-white dark:bg-slate-950 rounded-none border-b border-gray-100 dark:border-slate-800 shadow-none font-['Manrope'] antialiased">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#00234B] dark:text-slate-100" data-icon="account_balance_wallet">account_balance_wallet</span>
+<h1 class="text-lg font-bold text-[#00234B] dark:text-white tracking-tight">월급 목적지 정리표</h1>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-slate-500" data-icon="menu">menu</span>
+</div>
+</header>
+<main class="overflow-x-hidden">
+<!-- HERO SECTION -->
+<section class="hero-gradient px-6 pt-16 pb-20 max-w-[1200px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6 whitespace-pre-line">월급 관리를 하고 싶은데
+                    머리로만 계획하고 있다면</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 whitespace-pre-line">바쁜 일상에서는 
+                    자산, 고정비, 소비가 금방 뒤섞입니다.
+                    <br/>월급이 들어온 순간
+                    돈마다 목적지를 정해보세요.</p>
+</div>
+<div class="flex flex-col items-center md:items-start">
+<div class="w-full p-6 bg-white border border-outline-variant rounded-lg mb-6 soft-card-shadow">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed whitespace-pre-line">월급을 자산·고정비·소비·지출로 나눠
+                        돈이 어디에 얼마 있는지
+                        한눈에 확인할 수 있습니다.</p>
+</div>
+<button class="w-full max-w-md h-[56px] bg-primary-container text-white font-label-md text-label-md rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2" onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' })">
+                        무료 시트 받아보기
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="mt-4 w-full max-w-md text-center font-label-sm text-label-sm text-outline">이름, 전화번호, 이메일만 남기면 신청할 수 있습니다.</p>
+</div>
+</div>
+</section>
+<!-- PROBLEM SECTION -->
+<section class="px-6 py-24 bg-white">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-primary mb-6 whitespace-pre-line">월급관리가 어려운 이유는
+                    의지가 약해서가 아닐 수 있습니다.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">
+                        머리로는 아껴야지, 모아야지 생각하지만<br/>카드값, 고정비, 약속, 소비가 하나씩 나가고 나면 월급 관리는 또 미뤄지게 됩니다.
+                    </p>
+<div class="p-6 border-l-4 border-primary-container bg-surface-container-lowest">
+<p class="font-body-md text-body-md text-primary font-semibold">
+<span>돈도 목적지가 정해져 있지 않으면<br/></span>
+<span class="">전부 목적이 없는 돛단배와 같습니다.</span>
+</p>
+</div>
+</div>
+<div class="relative w-full max-w-lg aspect-[1.33/1] bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant mx-auto md:ml-auto">
+<img alt="monthly salary management problem illustration" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ugX9exUIbb9saPJcmKegcyxCbAu3iVW3JBoSo0z8vnVzO7Et4uYwVZShFml8LUrvTpanSxTsR9DA52yU6grur58yCh8ijX4-OHty4ZJiEo8NfdsXGXpTRzYwDrdgE5nfYzq9OrBic1ErrVFG3ecZg20CZp0okIPLseVeUDFYJUn2ujV3qldXgof9GFPpmwTbqSLpKb0Oh8LQ7toqyth70tDbGc1XErAjMoc0mTP2BCSz5NDvskdfvkRr0HqUA8WFD6KyYJUP5GEVA"/>
+</div>
+</div>
+</section>
+<!-- SOLUTION SECTION -->
+<section class="px-6 py-24 bg-surface-bright">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-primary mb-6 whitespace-pre-line">월급관리는 독하게 참는 게 아니라
+                    돈마다 역할을 정해주는 일입니다.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12 md:mb-0">
+                        월급을 무작정 아끼는 것보다 먼저,<br/>각 돈이 어디에 있어야 하는지 정리해야 합니다.
+                    </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-6 bg-white border border-outline-variant rounded-lg flex flex-col gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="savings">savings</span>
+<div class="">
+<h4 class="font-label-md text-label-md text-primary mb-1">자산</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">미래의 나를 위해 보내는 돈</p>
+</div>
+</div>
+<div class="p-6 bg-white border border-outline-variant rounded-lg flex flex-col gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="receipt_long">receipt_long</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1">고정비</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">생활을 유지하기 위해 필요한 돈</p>
+</div>
+</div>
+<div class="p-6 bg-white border border-outline-variant rounded-lg flex flex-col gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="shopping_cart">shopping_cart</span>
+<div class="">
+<h4 class="font-label-md text-label-md text-primary mb-1">소비</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">좋아하는 삶을 위해 허락한 돈</p>
+</div>
+</div>
+<div class="p-6 bg-white border border-outline-variant rounded-lg flex flex-col gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="emergency_home">emergency_home</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1">비정기 지출</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">갑자기 생기는 지출을 막아주는 돈</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FREE SHEET SECTION -->
+<section class="px-6 py-24 bg-white">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="">
+<h3 class="font-headline-md text-headline-md text-primary mb-6 whitespace-pre-line">제가 직접 정리한
+                    월급관리 시트를 공유드립니다.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 leading-relaxed">
+                        월급을 입력하고 자산·고정비·소비·비정기 지출을 나눠보면 내 돈이 어디에 얼마 있는지 한눈에 확인할 수 있습니다.
+                    </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md">월급 목적지 정리표</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md">자산 / 고정비 / 소비 / 비정기 지출 구분</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md">ISA / 연금저축 / IRP 배분 예시</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md">CMA 비상금 관리</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md">월별 현금흐름 확인</span>
+</li>
+</ul>
+</div>
+<div class="relative w-full max-w-[600px] mx-auto md:ml-auto">
+<img alt="월급관리 시트 예시" class="w-full h-auto rounded-lg document-shadow border border-outline-variant" src="https://lh3.googleusercontent.com/aida/ADBb0uiai65_z6jjiTER4KllVs7Hsrb7cG7kc5S9dv0V2vyJ1dcv0eZl1FDjtEF4TADgDImbAJY4OxVptvqTm5FpvuBG0Pi1L6oLDq8eacelAqX57dp2DUlJFCW1gi68f-JzSQFoWLAUR2q8jhvr0zNQuGuriSsmW-IOFpxL2BjQw4uKw_yMLVaGx3nXu1Y2JvaUXsH96ot3fS3vHk4RYqcFEonSOrumm2zqTs2KsIzt1oz7ygzvBfYVXIJrkaIg97AA1gbYkOxun-5XOrM"/>
+</div>
+</div>
+</section>
+<!-- FORM SECTION -->
+<section class="px-6 py-24 bg-surface-container-low" id="form-section">
+<div class="max-w-md mx-auto">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 text-center">무료 월급관리 시트 받아보기</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mb-12">
+                    영상에서 설명한 구조를 바로 적용해볼 수 있게 정리했습니다. 필요하신 분들은 아래 정보를 남겨주세요.
+                </p>
+<form class="space-y-6" id="lead-form" novalidate>
+<div class="hidden" aria-hidden="true">
+<label for="company">회사명</label>
+<input autocomplete="off" id="company" name="company" tabindex="-1" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-primary mb-2" for="lead-name">이름</label>
+<input autocomplete="name" class="w-full px-4 py-3 bg-white border border-outline-variant rounded-lg focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="lead-name" name="name" placeholder="성함을 입력해 주세요" required type="text"/>
+</div>
+<div class="">
+<label class="block font-label-md text-label-md text-primary mb-2" for="lead-phone">전화번호</label>
+<input autocomplete="tel" class="w-full px-4 py-3 bg-white border border-outline-variant rounded-lg focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="lead-phone" name="phone" placeholder="010-0000-0000" required type="tel"/>
+<p class="mt-2 font-label-sm text-label-sm text-outline">자료 안내와 앱 베타 소식 전달용으로만 사용됩니다.</p>
+</div>
+<div class="">
+<label class="block font-label-md text-label-md text-primary mb-2" for="lead-email">이메일 주소</label>
+<input autocomplete="email" class="w-full px-4 py-3 bg-white border border-outline-variant rounded-lg focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="lead-email" name="email" placeholder="example@email.com" required type="email"/>
+</div>
+<!-- New App Interest Question -->
+<div class="space-y-3">
+<p class="block font-label-md text-label-md text-primary">앱 서비스에 관심이 있으신가요?</p>
+<div class="flex gap-6">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-4 h-4 text-primary-container border-outline-variant focus:ring-primary-container" name="app_interest" type="radio" value="yes"/>
+<span class="font-body-md text-on-surface">네</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 text-primary-container border-outline-variant focus:ring-primary-container" name="app_interest" type="radio" value="no"/>
+<span class="font-body-md text-on-surface">아니오</span>
+</label>
+</div>
+</div>
+<label class="flex items-start gap-3 cursor-pointer rounded-lg border border-outline-variant bg-white p-4">
+<input class="mt-1 w-4 h-4 text-primary-container border-outline-variant focus:ring-primary-container" id="lead-consent" name="consent" required type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+개인정보 수집 및 이용에 동의합니다. 입력하신 정보는 무료 시트 제공, 자료 안내, 앱 베타 소식 전달 목적으로만 사용됩니다.
+</span>
+</label>
+<p class="hidden rounded-lg border border-error-container bg-white px-4 py-3 font-label-sm text-label-sm text-on-error-container" id="form-message" role="alert"></p>
+<button class="w-full h-[56px] bg-primary-container text-white font-label-md text-label-md rounded-lg hover:opacity-90 transition-opacity mt-8 shadow-md disabled:opacity-60 disabled:cursor-not-allowed" id="lead-submit-button" type="submit">
+                        무료 시트 신청하기
+                    </button>
+</form>
+<div class="hidden mt-8 p-6 border border-secondary-container rounded-lg bg-white text-center" id="lead-success" aria-live="polite">
+<p class="font-headline-md text-headline-md text-primary mb-3">신청이 완료되었습니다.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">아래 버튼을 눌러 무료 월급관리 시트를 받아가세요.</p>
+<a class="inline-flex w-full h-[56px] bg-primary-container text-white font-label-md text-label-md rounded-lg hover:opacity-90 transition-opacity items-center justify-center gap-2" href="#" id="free-sheet-link" target="_blank" rel="noopener">
+무료 월급관리 시트 열기
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+<div class="mt-12 p-6 border border-outline-variant rounded-lg bg-surface-container-lowest">
+<p class="font-label-sm text-label-sm text-outline leading-relaxed text-center md:grid md:grid-rows-2">
+<span class="">이 자료는 투자 권유나 개인별 재무 상담이 아닙니다.<br/> 현금흐름을 정리하기 위한 참고용 자료입니다.</span>
+<span class="">본인의 소득, 주거 상황, 세금, 투자 성향에 맞게 조정해 주세요.</span>
+</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 flex flex-col items-center gap-6 max-w-[1200px] mx-auto bg-white dark:bg-slate-950 border-t border-[#E0E0E0] dark:border-slate-800 font-['Manrope'] text-sm tracking-wide">
+<div class="flex flex-col items-center gap-4">
+<p class="text-md font-semibold text-[#00234B] dark:text-white">월급 목적지 정리표</p>
+<nav class="flex flex-wrap justify-center gap-6">
+<a class="text-slate-400 hover:text-[#00234B] hover:underline decoration-[#00234B] underline-offset-4 transition-colors" href="#">사용 가이드</a>
+<a class="text-slate-400 hover:text-[#00234B] hover:underline decoration-[#00234B] underline-offset-4 transition-colors" href="#">자주 묻는 질문</a>
+<a class="text-slate-400 hover:text-[#00234B] hover:underline decoration-[#00234B] underline-offset-4 transition-colors" href="#">개인정보처리방침</a>
+</nav>
+</div>
+<p class="text-slate-400 dark:text-slate-500 mt-4 text-xs">© 2026 월급 목적지 정리표. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+    // 1) Google Apps Script 배포 URL을 여기에 붙여넣으세요.
+    const GOOGLE_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzJ8-VgPW5voTAYUNBTM5OIeocVMFGfbpMstIsUiNnanL4r9g46-l-oKX4EaleB7uM57A/exec";
+
+    // 2) 신청 완료 후 보여줄 무료 월급관리 시트 /copy 링크를 여기에 붙여넣으세요.
+    const FREE_SHEET_COPY_URL = "https://docs.google.com/spreadsheets/d/1s9Xv7NBEXVlLBWgKwtibK46XNXz6L19i_ZtIEYfnTDY/copy?usp=sharing";
+
+    const form = document.getElementById("lead-form");
+    const submitButton = document.getElementById("lead-submit-button");
+    const message = document.getElementById("form-message");
+    const successBox = document.getElementById("lead-success");
+    const freeSheetLink = document.getElementById("free-sheet-link");
+
+    if (!form) return;
+
+    if (FREE_SHEET_COPY_URL && !FREE_SHEET_COPY_URL.includes("여기에_")) {
+        freeSheetLink.href = FREE_SHEET_COPY_URL;
+    }
+
+    function showMessage(text) {
+        message.textContent = text;
+        message.classList.remove("hidden");
+    }
+
+    function clearMessage() {
+        message.textContent = "";
+        message.classList.add("hidden");
+    }
+
+    function getUtmValue(name) {
+        return new URLSearchParams(window.location.search).get(name) || "";
+    }
+
+    function isValidSetup() {
+        return GOOGLE_SCRIPT_WEB_APP_URL &&
+            GOOGLE_SCRIPT_WEB_APP_URL.startsWith("https://script.google.com/macros/s/") &&
+            GOOGLE_SCRIPT_WEB_APP_URL.endsWith("/exec") &&
+            !GOOGLE_SCRIPT_WEB_APP_URL.includes("여기에_");
+    }
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        clearMessage();
+
+        const formData = new FormData(form);
+        const name = String(formData.get("name") || "").trim();
+        const phone = String(formData.get("phone") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const appInterest = String(formData.get("app_interest") || "").trim();
+        const consent = formData.get("consent") ? "동의" : "";
+        const honeypot = String(formData.get("company") || "").trim();
+
+        if (honeypot) return;
+
+        if (!name) {
+            showMessage("이름을 입력해 주세요.");
+            document.getElementById("lead-name").focus();
+            return;
+        }
+
+        if (phone.replace(/[^0-9]/g, "").length < 10) {
+            showMessage("전화번호를 정확히 입력해 주세요.");
+            document.getElementById("lead-phone").focus();
+            return;
+        }
+
+        if (!email || !document.getElementById("lead-email").checkValidity()) {
+            showMessage("이메일 주소를 정확히 입력해 주세요.");
+            document.getElementById("lead-email").focus();
+            return;
+        }
+
+        if (!consent) {
+            showMessage("개인정보 수집 및 이용 동의가 필요합니다.");
+            document.getElementById("lead-consent").focus();
+            return;
+        }
+
+        if (!isValidSetup()) {
+            showMessage("아직 Google Apps Script URL이 연결되지 않았습니다. 코드 하단의 GOOGLE_SCRIPT_WEB_APP_URL 값을 먼저 넣어주세요.");
+            return;
+        }
+
+        const payload = {
+            name,
+            phone,
+            email,
+            appInterest: appInterest === "yes" ? "관심 있음" : "관심 없음",
+            consent,
+            source: "월급관리 랜딩페이지",
+            pageUrl: window.location.href,
+            utmSource: getUtmValue("utm_source"),
+            utmMedium: getUtmValue("utm_medium"),
+            utmCampaign: getUtmValue("utm_campaign"),
+            userAgent: navigator.userAgent,
+            submittedAt: new Date().toISOString()
+        };
+
+        const originalButtonText = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = "신청 중...";
+
+        try {
+            await fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            form.reset();
+            form.classList.add("hidden");
+            successBox.classList.remove("hidden");
+            successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (error) {
+            showMessage("신청 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+        }
+    });
+})();
+</script>
+</body></html>
